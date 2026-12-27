@@ -73,6 +73,9 @@ distort_pincushion:
 draw_digits:
 	glslViewer draw_digits.frag --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
+draw_char:
+	glslViewer draw_char.frag --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
 draw_aa:
 	glslViewer draw_aa.frag --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
@@ -182,7 +185,7 @@ filter_bilinear2D:
 	glslViewer filter_bilinear2D.frag assets/danny.png --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 sample_dof:
-	glslViewer sample_dof.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
+	glslViewer sample_dof.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
 
 sample_bracketing:
 	glslViewer sample_bracketing.frag assets/rock_moss.jpg --msaa --width 512 --height 512 -e dynamic_shadows,on -l
@@ -215,7 +218,7 @@ sample_filter_smooth:
 	glslViewer sample_filter_smooth.frag assets/noise_blue.png --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 sample_equirect:
-	glslViewer sample_equirect.frag assets/dragon.obj assets/studio.png  -e camera_position,-1.43923,0.891203,1.98093  -e define,SCENE_CUBEMAP,u_tex0 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+	glslViewer sample_equirect.frag assets/dragon.obj assets/studio.png  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0  -e define,SCENE_CUBEMAP,u_tex0 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 sample_3Dsdf:
 	glslViewer sample_3Dsdf.frag assets/suzanne.png  -e camera_position,-29.5393,26.2406,-42.1865 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
@@ -239,148 +242,268 @@ morphological_marchinSquares:
 	glslViewer morphological_marchinSquares.frag assets/flower.png --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 lighting_position:
-	glslViewer lighting_position.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+	glslViewer lighting_position.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 lighting_normal:
-	glslViewer lighting_normal.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+	glslViewer lighting_normal.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 lighting_gooch:
-	glslViewer lighting_gooch.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+	glslViewer lighting_gooch.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 lighting_pbrLittle:
-	glslViewer lighting_pbrLittle.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+	glslViewer lighting_pbrLittle.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 lighting_pbrLittle_cubemap:
-	glslViewer lighting_pbrLittle.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
+	glslViewer lighting_pbrLittle.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
 
 lighting_pbrLittle_deferred:
-	glslViewer lighting_pbrLittle_deferred.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+	glslViewer lighting_pbrLittle_deferred.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 lighting_pbr:
-	glslViewer lighting_pbr.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+	glslViewer lighting_pbr.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 lighting_pbr_cubemap:
-	glslViewer lighting_pbr.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
+	glslViewer lighting_pbr.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
 
 lighting_pbr_lights:
-	glslViewer lighting_pbr_lights.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+	glslViewer lighting_pbr_lights.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 lighting_pbr_dynamic:
-	glslViewer lighting_pbr_dynamic.frag assets/dragon.obj lighting_pbr_dynamic.vert  -e camera_position,-1.43923,0.891203,1.98093 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+	glslViewer lighting_pbr_dynamic.frag assets/dragon.obj lighting_pbr_dynamic.vert  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 lighting_pbrClearCoat:
-	glslViewer lighting_pbrClearCoat.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+	glslViewer lighting_pbrClearCoat.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 lighting_pbrClearCoat_cubemap:
-	glslViewer lighting_pbrClearCoat.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
+	glslViewer lighting_pbrClearCoat.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
 
 lighting_pbrIridescence:
-	glslViewer lighting_pbrIridescence.frag assets/IridescenceSuzanne.glb  -e camera_position,-5.34446,3.96689,5.76653 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+	glslViewer lighting_pbrIridescence.frag assets/IridescenceSuzanne.glb  -e camera_position,5.34446,-3.96689,-5.76653 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 lighting_pbrIridescence_cubemap:
-	glslViewer lighting_pbrIridescence.frag assets/IridescenceSuzanne.glb  -e camera_position,-5.34446,3.96689,5.76653 --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
+	glslViewer lighting_pbrIridescence.frag assets/IridescenceSuzanne.glb  -e camera_position,5.34446,-3.96689,-5.76653 --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
 
 lighting_pbrGlass:
-	glslViewer lighting_pbrGlass.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+	glslViewer lighting_pbrGlass.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 lighting_pbrGlass_cubemap:
-	glslViewer lighting_pbrGlass.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
+	glslViewer lighting_pbrGlass.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
 
 lighting_pbrSsS:
-	glslViewer lighting_pbrSsS.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+	glslViewer lighting_pbrSsS.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 lighting_pbrSsS_cubemap:
-	glslViewer lighting_pbrSsS.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
+	glslViewer lighting_pbrSsS.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
 
 lighting_shadow:
-	glslViewer lighting_shadow.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+	glslViewer lighting_shadow.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 lighting_sphereMap_glass:
-	glslViewer lighting_sphereMap.frag assets/sem-glass-0003.jpg assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+	glslViewer lighting_sphereMap.frag assets/sem-glass-0003.jpg assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 lighting_sphereMap_crystal:
-	glslViewer lighting_sphereMap.frag assets/sem-glass-0004.jpg assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+	glslViewer lighting_sphereMap.frag assets/sem-glass-0004.jpg assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 lighting_sphereMap_gold:
-	glslViewer lighting_sphereMap.frag assets/sem-gold-0003.jpg assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+	glslViewer lighting_sphereMap.frag assets/sem-gold-0003.jpg assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 lighting_sphereMap_metal:
-	glslViewer lighting_sphereMap.frag assets/sem-metal-0003.jpg assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+	glslViewer lighting_sphereMap.frag assets/sem-metal-0003.jpg assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 lighting_sphereMap_dark_metal:
-	glslViewer lighting_sphereMap.frag assets/sem-metal-0019.jpg assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+	glslViewer lighting_sphereMap.frag assets/sem-metal-0019.jpg assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 lighting_sphereMap_iridescent:
-	glslViewer lighting_sphereMap.frag assets/sem-0033.jpg assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+	glslViewer lighting_sphereMap.frag assets/sem-0033.jpg assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 lighting_sphericalHarmonics:
-	glslViewer lighting_sphericalHarmonics.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093  -e sky,on --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
+	glslViewer lighting_sphericalHarmonics.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0  -e sky,on --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
+
+lighting_pbr_deferred:
+	glslViewer lighting_pbr_deferred.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 lighting_ssao:
-	glslViewer lighting_ssao.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+	glslViewer lighting_ssao.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 lighting_ssr:
-	glslViewer lighting_ssr.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
+	glslViewer lighting_ssr.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
 
 lighting_volumetric:
-	glslViewer lighting_volumetric.frag assets/dragon.obj  -e camera_position,-1.67433,0.0682091,-1.99539 --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
+	glslViewer lighting_volumetric.frag assets/dragon.obj  -e camera_position,1.67433,-0.0682091,1.99539 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
 
 lighting_raymarching:
-	glslViewer lighting_raymarching.frag  -e camera_position,29.5393,26.2406,42.1865 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+	glslViewer lighting_raymarching.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 lighting_raymarching_cubemap:
-	glslViewer lighting_raymarching.frag  -e camera_position,29.5393,26.2406,42.1865 --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
+	glslViewer lighting_raymarching.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
 
 lighting_raymarching_return:
-	glslViewer lighting_raymarching_return.frag  -e camera_position,29.5393,26.2406,42.1865 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+	glslViewer lighting_raymarching_return.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 lighting_raymarching_gooch:
-	glslViewer lighting_raymarching_gooch.frag  -e camera_position,29.5393,26.2406,42.1865 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+	glslViewer lighting_raymarching_gooch.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 lighting_raymarching_pbr:
-	glslViewer lighting_raymarching_pbr.frag  -e camera_position,29.5393,26.2406,42.1865 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+	glslViewer lighting_raymarching_pbr.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 lighting_raymarching_pbr_cubemap:
-	glslViewer lighting_raymarching_pbr.frag  -e camera_position,29.5393,26.2406,42.1865 --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
+	glslViewer lighting_raymarching_pbr.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
 
 lighting_raymarching_pbrLittle:
-	glslViewer lighting_raymarching_pbrLittle.frag  -e camera_position,29.5393,26.2406,42.1865 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+	glslViewer lighting_raymarching_pbrLittle.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 lighting_raymarching_pbrLittle_cubemap:
-	glslViewer lighting_raymarching_pbrLittle.frag  -e camera_position,29.5393,26.2406,42.1865 --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
+	glslViewer lighting_raymarching_pbrLittle.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
 
 lighting_raymarching_pbrClearCoat:
-	glslViewer lighting_raymarching_pbrClearCoat.frag  -e camera_position,29.5393,26.2406,42.1865 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+	glslViewer lighting_raymarching_pbrClearCoat.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 lighting_raymarching_pbrClearCoat_cubemap:
-	glslViewer lighting_raymarching_pbrClearCoat.frag  -e camera_position,29.5393,26.2406,42.1865 --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
+	glslViewer lighting_raymarching_pbrClearCoat.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
 
 lighting_raymarching_pbrGlass:
-	glslViewer lighting_raymarching_pbrGlass.frag  -e camera_position,29.5393,26.2406,42.1865 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+	glslViewer lighting_raymarching_pbrGlass.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 lighting_raymarching_pbrGlass_cubemap:
-	glslViewer lighting_raymarching_pbrGlass.frag  -e camera_position,29.5393,26.2406,42.1865 --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
+	glslViewer lighting_raymarching_pbrGlass.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
 
 lighting_raymarching_pbrIridescence:
-	glslViewer lighting_raymarching_pbrIridescence.frag  -e camera_position,29.5393,26.2406,42.1865 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+	glslViewer lighting_raymarching_pbrIridescence.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 lighting_raymarching_pbrIridescence_cubemap:
-	glslViewer lighting_raymarching_pbrIridescence.frag  -e camera_position,29.5393,26.2406,42.1865 --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
+	glslViewer lighting_raymarching_pbrIridescence.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
 
 lighting_raymarching_volume:
-	glslViewer lighting_raymarching_volume.frag  -e camera_position,29.5393,26.2406,42.1865 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+	glslViewer lighting_raymarching_volume.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 lighting_raymarching_pbr_volume:
-	glslViewer lighting_raymarching_pbr_volume.frag  -e camera_position,29.5393,26.2406,42.1865 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+	glslViewer lighting_raymarching_pbr_volume.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 lighting_raymarching_pbr_volume_cubemap:
-	glslViewer lighting_raymarching_pbr_volume.frag  -e camera_position,29.5393,26.2406,42.1865 --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
+	glslViewer lighting_raymarching_pbr_volume.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -l
 
 lighting_atmosphere_equirectangular:
 	glslViewer lighting_atmosphere.frag  -e define,PROJECTION_MODE,0 --msaa --width 1024 --height 512 -e dynamic_shadows,on -l
 
 lighting_atmosphere_fisheye:
 	glslViewer lighting_atmosphere.frag  -e define,PROJECTION_MODE,1 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+color_blend:
+	glslViewer color_blend.frag --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+color_layer:
+	glslViewer color_layer.frag --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+color_composite:
+	glslViewer color_composite.frag --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+color_adjust:
+	glslViewer color_adjust.frag assets/danny.png --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+color_space_convert:
+	glslViewer color_space_convert.frag --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+color_palettes:
+	glslViewer color_palettes.frag assets/mixbox_lut.png --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+distort_effects:
+	glslViewer distort_effects.frag assets/danny.png assets/noise_blue.png --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+filter_denoise:
+	glslViewer filter_denoise.frag assets/danny.png --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+sample_effects:
+	glslViewer sample_effects.frag assets/danny.png assets/rocks.png assets/rock_moss.jpg --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+morphological_extra:
+	glslViewer morphological_extra.frag assets/flower.png assets/danny.png --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+lighting_physical_utils:
+	glslViewer lighting_physical_utils.frag --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+lighting_ray_api:
+	glslViewer lighting_ray_api.frag --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+math_scalar:
+	glslViewer math_scalar.frag --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+math_transform:
+	glslViewer math_transform.frag --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+math_quat_ops:
+	glslViewer math_quat_ops.frag --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+geometry_aabb:
+	glslViewer geometry_aabb.frag --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+geometry_triangle:
+	glslViewer geometry_triangle.frag --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+simulate_grayscott:
+	glslViewer simulate_grayscott.frag --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+simulate_ripple:
+	glslViewer simulate_ripple.frag --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+simulate_fluid:
+	glslViewer simulate_fluid.frag --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+simulate_latticeBoltzmann:
+	glslViewer simulate_latticeBoltzmann.frag --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+simulate_rayleighTaylor:
+	glslViewer simulate_rayleighTaylor.frag assets/danny.png --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+space_extra:
+	glslViewer space_extra.frag assets/danny.png --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+draw_extra:
+	glslViewer draw_extra.frag --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+generative_gerstnerWave:
+	glslViewer generative_gerstnerWave.frag --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+color_daltonize:
+	glslViewer color_daltonize.frag assets/danny.png --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+lighting_sphereMap:
+	glslViewer lighting_sphereMap.frag assets/sphere.ply assets/sem-metal-0003.jpg --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+color_daltonize_all:
+	glslViewer color_daltonize_all.frag --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+color_space_extra:
+	glslViewer color_space_extra.frag --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+color_tonemap_curves:
+	glslViewer color_tonemap_curves.frag --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+color_dither_methods:
+	glslViewer color_dither_methods.frag assets/noise_blue.png --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+color_palette_charts:
+	glslViewer color_palette_charts.frag --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+animation_easing_inout:
+	glslViewer animation_easing_inout.frag --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+filter_kernels_fixed:
+	glslViewer filter_kernels_fixed.frag assets/danny.png --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+generative_gnoise3_srandom2:
+	glslViewer generative_gnoise3_srandom2.frag --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+sdf_solids3d:
+	glslViewer sdf_solids3d.frag --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+space_parallax_mirrorTile:
+	glslViewer space_parallax_mirrorTile.frag assets/rocks.png --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+lighting_brdf_terms:
+	glslViewer lighting_brdf_terms.frag --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+
+math_dist_unpack:
+	glslViewer math_dist_unpack.frag --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 screenshots:
 	prime-run glslViewer math_functions.frag --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/math_functions.jpg
@@ -407,6 +530,7 @@ screenshots:
 	prime-run glslViewer color_mix_ryb.frag --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/color_mix_ryb.jpg
 	prime-run glslViewer distort_pincushion.frag assets/danny.png --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/distort_pincushion.jpg
 	prime-run glslViewer draw_digits.frag --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/draw_digits.jpg
+	prime-run glslViewer draw_char.frag --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/draw_char.jp
 	prime-run glslViewer draw_aa.frag --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/draw_aa.jpg
 	prime-run glslViewer draw_shapes.frag --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/draw_shapes.jpg
 	prime-run glslViewer draw_supershape.frag --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/draw_supershape.jpg
@@ -441,7 +565,7 @@ screenshots:
 	prime-run glslViewer filter_laplacian2D.frag assets/danny.png --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/filter_laplacian2D.jpg
 	prime-run glslViewer filter_edge2D.frag assets/danny.png --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/filter_edge2D.jpg
 	prime-run glslViewer filter_bilinear2D.frag assets/danny.png --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/filter_bilinear2D.jpg
-	prime-run glslViewer sample_dof.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/sample_dof.jpg
+	prime-run glslViewer sample_dof.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/sample_dof.jpg
 	prime-run glslViewer sample_bracketing.frag assets/rock_moss.jpg --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/sample_bracketing.jpg
 	prime-run glslViewer sample_wrap.frag assets/rocks.png --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/sample_wrap.jpg
 	prime-run glslViewer sample_wrap_repeat.frag assets/rocks.png --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/sample_wrap_repeat.jpg
@@ -452,7 +576,7 @@ screenshots:
 	prime-run glslViewer sample_filter_bicubic.frag assets/noise_blue.png --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/sample_filter_bicubic.jpg
 	prime-run glslViewer sample_filter_nearest.frag assets/noise_blue.png --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/sample_filter_nearest.jpg
 	prime-run glslViewer sample_filter_smooth.frag assets/noise_blue.png --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/sample_filter_smooth.jpg
-	prime-run glslViewer sample_equirect.frag assets/dragon.obj assets/studio.png  -e camera_position,-1.43923,0.891203,1.98093  -e define,SCENE_CUBEMAP,u_tex0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/sample_equirect.jpg
+	prime-run glslViewer sample_equirect.frag assets/dragon.obj assets/studio.png  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0  -e define,SCENE_CUBEMAP,u_tex0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/sample_equirect.jpg
 	prime-run glslViewer sample_3Dsdf.frag assets/suzanne.png  -e camera_position,-29.5393,26.2406,-42.1865 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/sample_3Dsdf.jpg
 	prime-run glslViewer sample_triplanar.frag assets/suzanne.obj assets/rock_moss.jpg --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/sample_triplanar.jpg
 	prime-run glslViewer morphological_erosion.frag assets/flower.png --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/morphological_erosion.jpg
@@ -460,52 +584,52 @@ screenshots:
 	prime-run glslViewer morphological_alphaFill.frag assets/flower.png --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/morphological_alphaFill.jpg
 	prime-run glslViewer morphological_poissonFill.frag assets/flower.png --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/morphological_poissonFill.jpg
 	prime-run glslViewer morphological_marchinSquares.frag assets/flower.png --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/morphological_marchinSquares.jpg
-	prime-run glslViewer lighting_position.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_position.jpg
-	prime-run glslViewer lighting_normal.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_normal.jpg
-	prime-run glslViewer lighting_gooch.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_gooch.jpg
-	prime-run glslViewer lighting_pbrLittle.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_pbrLittle.jpg
-	prime-run glslViewer lighting_pbrLittle.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/lighting_pbrLittle_cubemap.jpg
-	prime-run glslViewer lighting_pbrLittle_deferred.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_pbrLittle_deferred.jpg
-	prime-run glslViewer lighting_pbr.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_pbr.jpg
-	prime-run glslViewer lighting_pbr.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/lighting_pbr_cubemap.jpg
-	prime-run glslViewer lighting_pbr_lights.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_pbr_lights.jpg
-	prime-run glslViewer lighting_pbr_dynamic.frag assets/dragon.obj lighting_pbr_dynamic.vert  -e camera_position,-1.43923,0.891203,1.98093 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_pbr_dynamic.jpg
-	prime-run glslViewer lighting_pbrClearCoat.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_pbrClearCoat.jpg
-	prime-run glslViewer lighting_pbrClearCoat.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/lighting_pbrClearCoat_cubemap.jpg
-	prime-run glslViewer lighting_pbrIridescence.frag assets/IridescenceSuzanne.glb  -e camera_position,-5.34446,3.96689,5.76653 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_pbrIridescence.jpg
-	prime-run glslViewer lighting_pbrIridescence.frag assets/IridescenceSuzanne.glb  -e camera_position,-5.34446,3.96689,5.76653 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/lighting_pbrIridescence_cubemap.jpg
-	prime-run glslViewer lighting_pbrGlass.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_pbrGlass.jpg
-	prime-run glslViewer lighting_pbrGlass.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/lighting_pbrGlass_cubemap.jpg
-	prime-run glslViewer lighting_pbrSsS.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_pbrSsS.jpg
-	prime-run glslViewer lighting_pbrSsS.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/lighting_pbrSsS_cubemap.jpg
-	prime-run glslViewer lighting_shadow.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_shadow.jpg
-	prime-run glslViewer lighting_sphereMap.frag assets/sem-glass-0003.jpg assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_sphereMap_glass.jpg
-	prime-run glslViewer lighting_sphereMap.frag assets/sem-glass-0004.jpg assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_sphereMap_crystal.jpg
-	prime-run glslViewer lighting_sphereMap.frag assets/sem-gold-0003.jpg assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_sphereMap_gold.jpg
-	prime-run glslViewer lighting_sphereMap.frag assets/sem-metal-0003.jpg assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_sphereMap_metal.jpg
-	prime-run glslViewer lighting_sphereMap.frag assets/sem-metal-0019.jpg assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_sphereMap_dark_metal.jpg
-	prime-run glslViewer lighting_sphereMap.frag assets/sem-0033.jpg assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_sphereMap_iridescent.jpg
-	prime-run glslViewer lighting_sphericalHarmonics.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093  -e sky,on --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/lighting_sphericalHarmonics.jpg
-	prime-run glslViewer lighting_ssao.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_ssao.jpg
-	prime-run glslViewer lighting_ssr.frag assets/dragon.obj  -e camera_position,-1.43923,0.891203,1.98093 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/lighting_ssr.jpg
-	prime-run glslViewer lighting_volumetric.frag assets/dragon.obj  -e camera_position,-1.67433,0.0682091,-1.99539 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/lighting_volumetric.jpg
-	prime-run glslViewer lighting_raymarching.frag  -e camera_position,29.5393,26.2406,42.1865 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_raymarching.jpg
-	prime-run glslViewer lighting_raymarching.frag  -e camera_position,29.5393,26.2406,42.1865 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/lighting_raymarching_cubemap.jpg
-	prime-run glslViewer lighting_raymarching_return.frag  -e camera_position,29.5393,26.2406,42.1865 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_raymarching_return.jpg
-	prime-run glslViewer lighting_raymarching_gooch.frag  -e camera_position,29.5393,26.2406,42.1865 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_raymarching_gooch.jpg
-	prime-run glslViewer lighting_raymarching_pbr.frag  -e camera_position,29.5393,26.2406,42.1865 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_raymarching_pbr.jpg
-	prime-run glslViewer lighting_raymarching_pbr.frag  -e camera_position,29.5393,26.2406,42.1865 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/lighting_raymarching_pbr_cubemap.jpg
-	prime-run glslViewer lighting_raymarching_pbrLittle.frag  -e camera_position,29.5393,26.2406,42.1865 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_raymarching_pbrLittle.jpg
-	prime-run glslViewer lighting_raymarching_pbrLittle.frag  -e camera_position,29.5393,26.2406,42.1865 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/lighting_raymarching_pbrLittle_cubemap.jpg
-	prime-run glslViewer lighting_raymarching_pbrClearCoat.frag  -e camera_position,29.5393,26.2406,42.1865 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_raymarching_pbrClearCoat.jpg
-	prime-run glslViewer lighting_raymarching_pbrClearCoat.frag  -e camera_position,29.5393,26.2406,42.1865 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/lighting_raymarching_pbrClearCoat_cubemap.jpg
-	prime-run glslViewer lighting_raymarching_pbrGlass.frag  -e camera_position,29.5393,26.2406,42.1865 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_raymarching_pbrGlass.jpg
-	prime-run glslViewer lighting_raymarching_pbrGlass.frag  -e camera_position,29.5393,26.2406,42.1865 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/lighting_raymarching_pbrGlass_cubemap.jpg
-	prime-run glslViewer lighting_raymarching_pbrIridescence.frag  -e camera_position,29.5393,26.2406,42.1865 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_raymarching_pbrIridescence.jpg
-	prime-run glslViewer lighting_raymarching_pbrIridescence.frag  -e camera_position,29.5393,26.2406,42.1865 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/lighting_raymarching_pbrIridescence_cubemap.jpg
-	prime-run glslViewer lighting_raymarching_volume.frag  -e camera_position,29.5393,26.2406,42.1865 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_raymarching_volume.jpg
-	prime-run glslViewer lighting_raymarching_pbr_volume.frag  -e camera_position,29.5393,26.2406,42.1865 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_raymarching_pbr_volume.jpg
-	prime-run glslViewer lighting_raymarching_pbr_volume.frag  -e camera_position,29.5393,26.2406,42.1865 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/lighting_raymarching_pbr_volume_cubemap.jpg
+	prime-run glslViewer lighting_position.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_position.jpg
+	prime-run glslViewer lighting_normal.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_normal.jpg
+	prime-run glslViewer lighting_gooch.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_gooch.jpg
+	prime-run glslViewer lighting_pbrLittle.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_pbrLittle.jpg
+	prime-run glslViewer lighting_pbrLittle.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/lighting_pbrLittle_cubemap.jpg
+	prime-run glslViewer lighting_pbrLittle_deferred.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_pbrLittle_deferred.jpg
+	prime-run glslViewer lighting_pbr.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_pbr.jpg
+	prime-run glslViewer lighting_pbr.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/lighting_pbr_cubemap.jpg
+	prime-run glslViewer lighting_pbr_lights.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_pbr_lights.jpg
+	prime-run glslViewer lighting_pbr_dynamic.frag assets/dragon.obj lighting_pbr_dynamic.vert  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_pbr_dynamic.jpg
+	prime-run glslViewer lighting_pbrClearCoat.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_pbrClearCoat.jpg
+	prime-run glslViewer lighting_pbrClearCoat.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/lighting_pbrClearCoat_cubemap.jpg
+	prime-run glslViewer lighting_pbrIridescence.frag assets/IridescenceSuzanne.glb  -e camera_position,5.34446,-3.96689,-5.76653 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_pbrIridescence.jpg
+	prime-run glslViewer lighting_pbrIridescence.frag assets/IridescenceSuzanne.glb  -e camera_position,5.34446,-3.96689,-5.76653 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/lighting_pbrIridescence_cubemap.jpg
+	prime-run glslViewer lighting_pbrGlass.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_pbrGlass.jpg
+	prime-run glslViewer lighting_pbrGlass.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/lighting_pbrGlass_cubemap.jpg
+	prime-run glslViewer lighting_pbrSsS.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_pbrSsS.jpg
+	prime-run glslViewer lighting_pbrSsS.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/lighting_pbrSsS_cubemap.jpg
+	prime-run glslViewer lighting_shadow.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_shadow.jpg
+	prime-run glslViewer lighting_sphereMap.frag assets/sem-glass-0003.jpg assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_sphereMap_glass.jpg
+	prime-run glslViewer lighting_sphereMap.frag assets/sem-glass-0004.jpg assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_sphereMap_crystal.jpg
+	prime-run glslViewer lighting_sphereMap.frag assets/sem-gold-0003.jpg assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_sphereMap_gold.jpg
+	prime-run glslViewer lighting_sphereMap.frag assets/sem-metal-0003.jpg assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_sphereMap_metal.jpg
+	prime-run glslViewer lighting_sphereMap.frag assets/sem-metal-0019.jpg assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_sphereMap_dark_metal.jpg
+	prime-run glslViewer lighting_sphereMap.frag assets/sem-0033.jpg assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_sphereMap_iridescent.jpg
+	prime-run glslViewer lighting_sphericalHarmonics.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0  -e sky,on --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/lighting_sphericalHarmonics.jpg
+	prime-run glslViewer lighting_ssao.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_ssao.jpg
+	prime-run glslViewer lighting_ssr.frag assets/dragon.obj  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/lighting_ssr.jpg
+	prime-run glslViewer lighting_volumetric.frag assets/dragon.obj  -e camera_position,1.67433,-0.0682091,1.99539 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/lighting_volumetric.jpg
+	prime-run glslViewer lighting_raymarching.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_raymarching.jpg
+	prime-run glslViewer lighting_raymarching.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/lighting_raymarching_cubemap.jpg
+	prime-run glslViewer lighting_raymarching_return.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_raymarching_return.jpg
+	prime-run glslViewer lighting_raymarching_gooch.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_raymarching_gooch.jpg
+	prime-run glslViewer lighting_raymarching_pbr.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_raymarching_pbr.jpg
+	prime-run glslViewer lighting_raymarching_pbr.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/lighting_raymarching_pbr_cubemap.jpg
+	prime-run glslViewer lighting_raymarching_pbrLittle.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_raymarching_pbrLittle.jpg
+	prime-run glslViewer lighting_raymarching_pbrLittle.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/lighting_raymarching_pbrLittle_cubemap.jpg
+	prime-run glslViewer lighting_raymarching_pbrClearCoat.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_raymarching_pbrClearCoat.jpg
+	prime-run glslViewer lighting_raymarching_pbrClearCoat.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/lighting_raymarching_pbrClearCoat_cubemap.jpg
+	prime-run glslViewer lighting_raymarching_pbrGlass.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_raymarching_pbrGlass.jpg
+	prime-run glslViewer lighting_raymarching_pbrGlass.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/lighting_raymarching_pbrGlass_cubemap.jpg
+	prime-run glslViewer lighting_raymarching_pbrIridescence.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_raymarching_pbrIridescence.jpg
+	prime-run glslViewer lighting_raymarching_pbrIridescence.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/lighting_raymarching_pbrIridescence_cubemap.jpg
+	prime-run glslViewer lighting_raymarching_volume.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_raymarching_volume.jpg
+	prime-run glslViewer lighting_raymarching_pbr_volume.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_raymarching_pbr_volume.jpg
+	prime-run glslViewer lighting_raymarching_pbr_volume.frag  -e camera_position,-29.5393,-26.2406,-42.1865 -e camera_look_at,0,0,0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -C assets/Arches_E_PineTree_3k.hdr -E screenshot,images/lighting_raymarching_pbr_volume_cubemap.jpg
 	prime-run glslViewer lighting_atmosphere.frag  -e define,PROJECTION_MODE,0 --headless --noncurses --msaa --width 1024 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_atmosphere_equirectangular.jpg
 	prime-run glslViewer lighting_atmosphere.frag  -e define,PROJECTION_MODE,1 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/lighting_atmosphere_fisheye.jpg
 

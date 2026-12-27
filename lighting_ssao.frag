@@ -40,6 +40,7 @@ varying vec4        v_lightCoord;
 
 #define CAMERA_NEAR_CLIP    u_cameraNearClip
 #define CAMERA_FAR_CLIP     u_cameraFarClip
+#define CAMERA_PROJECTION_MATRIX u_projectionMatrix
 
 #include "lygia/generative/random.glsl"
 

@@ -1,12 +1,9 @@
-#version 150
+#version 120
 // Copyright Patricio Gonzalez Vivo, 2021 - http://patriciogonzalezvivo.com/
 
 #ifdef GL_ES
 precision mediump float;
 #endif
-
-uniform sampler2D   u_scene;
-uniform sampler2D   u_sceneDepth;
 
 uniform mat4        u_projectionMatrix;
 
@@ -73,12 +70,12 @@ void main(void) {
     vec2 pixel = 1.0/u_resolution;
     vec2 st = gl_FragCoord.xy * pixel;
     vec2 uv = st;
+    
     #if defined(MODEL_VERTEX_TEXCOORD)
     uv = v_texcoord;
     #endif
 
     Material material = materialNew();
-    
     
     #if defined(FLOOR) && defined(MODEL_VERTEX_TEXCOORD)
     material.albedo.rgb = vec3(0.5) + checkBoard(uv, vec2(8.0)) * 0.5;

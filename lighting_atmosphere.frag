@@ -70,7 +70,8 @@ void main(void) {
     vec2 uv = v_texcoord;
     vec2 mouse = u_mouse * pixel;
 
-    if (mouse.x <= 0.25 && mouse.y <= 0.25)
+    // headless runs report u_mouse.x == 0 with an arbitrary y
+    if ((mouse.x <= 0.25 && mouse.y <= 0.25) || u_mouse.x <= 0.0)
         mouse = vec2(fract(0.5+u_time*0.25), sin(u_time*0.1) * 0.25 + 0.5);
         
 #if PROJECTION_MODE == 0

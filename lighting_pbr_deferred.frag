@@ -66,6 +66,7 @@ varying mat3        v_tangentToWorld;
 // #define LIGHT_COORD         v_lightCoord
 #define INVERSE_CAMERA_VIEW_MATRIX u_inverseViewMatrix
 #define INVERSE_CAMERA_PROJECTION_MATRIX u_inverseProjectionMatrix
+#define CAMERA_PROJECTION_MATRIX u_projectionMatrix
 
 #include "lygia/math/inverse.glsl"
 #include "lygia/color/space/linear2gamma.glsl"
@@ -74,6 +75,7 @@ varying mat3        v_tangentToWorld;
 #include "lygia/lighting/pbr.glsl"
 #include "lygia/lighting/material/new.glsl"
 #include "lygia/lighting/ssao.glsl"
+#include "lygia/sample/shadowPCF.glsl"
 
 float checkBoard(vec2 uv, vec2 _scale) {
     uv = floor(fract(uv * _scale) * 2.0);
@@ -93,12 +95,14 @@ void main(void) {
     vec4 viewNormal = texture2D(u_sceneNormal, st);
     vec3 worldNormal = inverse(u_normalMatrix) * viewNormal.xyz;
 
-    vec3 light_coord = (u_lightMatrix * worldPos).xyz;
-
     vec4 albedo = texture2D(u_scene, st);
     vec4 pbr_props = texture2D(u_sceneBuffer0, st);
     float ao = ssao(u_scenePosition, u_sceneNormal, st, 0.25);
-    float shadows = shadow(LIGHT_SHADOWMAP, vec2(LIGHT_SHADOWMAP_SIZE), light_coord.xy, light_coord.z);
+    float shadows = 1.0;
+    #if defined(LIGHT_SHADOWMAP) && defined(LIGHT_SHADOWMAP_SIZE)
+    vec3 light_coord = (u_lightMatrix * worldPos).xyz;
+    shadows = sampleShadowPCF(LIGHT_SHADOWMAP, vec2(LIGHT_SHADOWMAP_SIZE), light_coord.xy, light_coord.z);
+    #endif
 
     Material material = materialNew();
     material.albedo = albedo;
@@ -107,9 +111,9 @@ void main(void) {
     material.ambientOcclusion = ao;
     material.metallic = pbr_props.r;
     material.roughness = pbr_props.g;
-    material.shadow = shadows;
 
     color = pbr(material);
+    color.rgb *= shadows * 0.8 + 0.2;
     color = linear2gamma(color);
     // color.rgb = material.position;
     // color.rgb = material.normal;

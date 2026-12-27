@@ -468,7 +468,7 @@ examples:
         frag: lighting_pbrIridescence.frag
         geom: assets/IridescenceSuzanne.glb 
         exe:
-            - "camera_position,-5.34446,3.96689,5.76653"
+            - "camera_position,5.34446,-3.96689,-5.76653"
 
     lighting_pbrIridescence_cubemap:
         <<: *defaults
@@ -476,7 +476,7 @@ examples:
         geom: assets/IridescenceSuzanne.glb
         cube: assets/Arches_E_PineTree_3k.hdr 
         exe:
-            - "camera_position,-5.34446,3.96689,5.76653"
+            - "camera_position,5.34446,-3.96689,-5.76653"
 
     lighting_pbrGlass:
         <<: *defaults
@@ -508,11 +508,13 @@ examples:
         exe:
             - "camera_position,-1.43923,0.891203,1.98093"
 
-    # lighting_pbr_deferred:
-    #     frag: lighting_pbr_deferred.frag 
-    #     geom: assets/dragon.obj 
-    #     exe:
-    #         - "camera_position,-1.43923,0.891203,1.98093"
+    lighting_pbr_deferred:
+        <<: *defaults
+        frag: lighting_pbr_deferred.frag
+        geom: assets/dragon.obj
+        exe:
+            - "camera_position,1.43923,-0.891203,-1.98093"
+            - "camera_look_at,0,0,0"
 
     lighting_shadow:
         <<: *defaults
@@ -593,116 +595,134 @@ examples:
         geom: assets/dragon.obj 
         cube: assets/Arches_E_PineTree_3k.hdr
         exe:
-            - "camera_position,-1.67433,0.0682091,-1.99539"
+            - "camera_position,1.67433,-0.0682091,1.99539"
+            - "camera_look_at,0,0,0"
 
     lighting_raymarching:
         <<: *defaults
         frag: lighting_raymarching.frag
         exe:
-            - "camera_position,29.5393,26.2406,42.1865"
+            - "camera_position,-29.5393,-26.2406,-42.1865"
+            - "camera_look_at,0,0,0"
 
     lighting_raymarching_cubemap:
         <<: *defaults
         frag: lighting_raymarching.frag
         cube: assets/Arches_E_PineTree_3k.hdr
         exe:
-            - "camera_position,29.5393,26.2406,42.1865"
+            - "camera_position,-29.5393,-26.2406,-42.1865"
+            - "camera_look_at,0,0,0"
 
     lighting_raymarching_return:
         <<: *defaults
         frag: lighting_raymarching_return.frag
         exe:
-            - "camera_position,29.5393,26.2406,42.1865"
+            - "camera_position,-29.5393,-26.2406,-42.1865"
+            - "camera_look_at,0,0,0"
 
     lighting_raymarching_gooch:
         <<: *defaults
         frag: lighting_raymarching_gooch.frag
         exe:
-            - "camera_position,29.5393,26.2406,42.1865"
+            - "camera_position,-29.5393,-26.2406,-42.1865"
+            - "camera_look_at,0,0,0"
 
     lighting_raymarching_pbr:
         <<: *defaults
         frag: lighting_raymarching_pbr.frag
         exe:
-            - "camera_position,29.5393,26.2406,42.1865"
+            - "camera_position,-29.5393,-26.2406,-42.1865"
+            - "camera_look_at,0,0,0"
 
     lighting_raymarching_pbr_cubemap:
         <<: *defaults
         frag: lighting_raymarching_pbr.frag
         cube: assets/Arches_E_PineTree_3k.hdr
         exe:
-            - "camera_position,29.5393,26.2406,42.1865" 
+            - "camera_position,-29.5393,-26.2406,-42.1865"
+            - "camera_look_at,0,0,0" 
 
     lighting_raymarching_pbrLittle:
         <<: *defaults
         frag: lighting_raymarching_pbrLittle.frag
         exe:
-            - "camera_position,29.5393,26.2406,42.1865"
+            - "camera_position,-29.5393,-26.2406,-42.1865"
+            - "camera_look_at,0,0,0"
 
     lighting_raymarching_pbrLittle_cubemap:
         <<: *defaults
         frag: lighting_raymarching_pbrLittle.frag
         cube: assets/Arches_E_PineTree_3k.hdr
         exe:
-            - "camera_position,29.5393,26.2406,42.1865" 
+            - "camera_position,-29.5393,-26.2406,-42.1865"
+            - "camera_look_at,0,0,0" 
 
     lighting_raymarching_pbrClearCoat:
         <<: *defaults
         frag: lighting_raymarching_pbrClearCoat.frag
         exe:
-            - "camera_position,29.5393,26.2406,42.1865"
+            - "camera_position,-29.5393,-26.2406,-42.1865"
+            - "camera_look_at,0,0,0"
 
     lighting_raymarching_pbrClearCoat_cubemap:
         <<: *defaults
         frag: lighting_raymarching_pbrClearCoat.frag
         cube: assets/Arches_E_PineTree_3k.hdr
         exe:
-            - "camera_position,29.5393,26.2406,42.1865" 
+            - "camera_position,-29.5393,-26.2406,-42.1865"
+            - "camera_look_at,0,0,0" 
 
     lighting_raymarching_pbrGlass:
         <<: *defaults
         frag: lighting_raymarching_pbrGlass.frag
         exe:
-            - "camera_position,29.5393,26.2406,42.1865"
+            - "camera_position,-29.5393,-26.2406,-42.1865"
+            - "camera_look_at,0,0,0"
 
     lighting_raymarching_pbrGlass_cubemap:
         <<: *defaults
         frag: lighting_raymarching_pbrGlass.frag
         cube: assets/Arches_E_PineTree_3k.hdr
         exe:
-            - "camera_position,29.5393,26.2406,42.1865" 
+            - "camera_position,-29.5393,-26.2406,-42.1865"
+            - "camera_look_at,0,0,0" 
 
     lighting_raymarching_pbrIridescence:
         <<: *defaults
         frag: lighting_raymarching_pbrIridescence.frag
         exe:
-            - "camera_position,29.5393,26.2406,42.1865"
+            - "camera_position,-29.5393,-26.2406,-42.1865"
+            - "camera_look_at,0,0,0"
 
     lighting_raymarching_pbrIridescence_cubemap:
         <<: *defaults
         frag: lighting_raymarching_pbrIridescence.frag
         cube: assets/Arches_E_PineTree_3k.hdr
         exe:
-            - "camera_position,29.5393,26.2406,42.1865" 
+            - "camera_position,-29.5393,-26.2406,-42.1865"
+            - "camera_look_at,0,0,0" 
 
     lighting_raymarching_volume:
         <<: *defaults
         frag: lighting_raymarching_volume.frag
         exe:
-            - "camera_position,29.5393,26.2406,42.1865"
+            - "camera_position,-29.5393,-26.2406,-42.1865"
+            - "camera_look_at,0,0,0"
 
     lighting_raymarching_pbr_volume:
         <<: *defaults
         frag: lighting_raymarching_pbr_volume.frag
         exe:
-            - "camera_position,29.5393,26.2406,42.1865"
+            - "camera_position,-29.5393,-26.2406,-42.1865"
+            - "camera_look_at,0,0,0"
 
     lighting_raymarching_pbr_volume_cubemap:
         <<: *defaults
         frag: lighting_raymarching_pbr_volume.frag
         cube: assets/Arches_E_PineTree_3k.hdr
         exe:
-            - "camera_position,29.5393,26.2406,42.1865" 
+            - "camera_position,-29.5393,-26.2406,-42.1865"
+            - "camera_look_at,0,0,0" 
 
     lighting_atmosphere_equirectangular:
         <<: *defaults
@@ -727,3 +747,176 @@ examples:
 
     # simulate_fluid:
     #     frag: simulate_fluid.frag  
+
+    # Examples covering previously untested LYGIA functions
+    color_blend:
+        <<: *defaults
+        frag: color_blend.frag
+
+    color_layer:
+        <<: *defaults
+        frag: color_layer.frag
+
+    color_composite:
+        <<: *defaults
+        frag: color_composite.frag
+
+    color_adjust:
+        <<: *defaults
+        frag: color_adjust.frag
+        textures: [assets/danny.png]
+
+    color_space_convert:
+        <<: *defaults
+        frag: color_space_convert.frag
+
+    color_palettes:
+        <<: *defaults
+        frag: color_palettes.frag
+        textures: [assets/mixbox_lut.png]
+
+    distort_effects:
+        <<: *defaults
+        frag: distort_effects.frag
+        textures: [assets/danny.png, assets/noise_blue.png]
+
+    filter_denoise:
+        <<: *defaults
+        frag: filter_denoise.frag
+        textures: [assets/danny.png]
+
+    sample_effects:
+        <<: *defaults
+        frag: sample_effects.frag
+        textures: [assets/danny.png, assets/rocks.png, assets/rock_moss.jpg]
+
+    morphological_extra:
+        <<: *defaults
+        frag: morphological_extra.frag
+        textures: [assets/flower.png, assets/danny.png]
+
+    lighting_physical_utils:
+        <<: *defaults
+        frag: lighting_physical_utils.frag
+
+    lighting_ray_api:
+        <<: *defaults
+        frag: lighting_ray_api.frag
+
+    math_scalar:
+        <<: *defaults
+        frag: math_scalar.frag
+
+    math_transform:
+        <<: *defaults
+        frag: math_transform.frag
+
+    math_quat_ops:
+        <<: *defaults
+        frag: math_quat_ops.frag
+
+    geometry_aabb:
+        <<: *defaults
+        frag: geometry_aabb.frag
+
+    geometry_triangle:
+        <<: *defaults
+        frag: geometry_triangle.frag
+
+    simulate_grayscott:
+        <<: *defaults
+        frag: simulate_grayscott.frag
+
+    simulate_ripple:
+        <<: *defaults
+        frag: simulate_ripple.frag
+
+    simulate_fluid:
+        <<: *defaults
+        frag: simulate_fluid.frag
+
+    simulate_latticeBoltzmann:
+        <<: *defaults
+        frag: simulate_latticeBoltzmann.frag
+
+    simulate_rayleighTaylor:
+        <<: *defaults
+        frag: simulate_rayleighTaylor.frag
+        textures: [assets/danny.png]
+
+    space_extra:
+        <<: *defaults
+        frag: space_extra.frag
+        textures: [assets/danny.png]
+
+    draw_extra:
+        <<: *defaults
+        frag: draw_extra.frag
+
+    generative_gerstnerWave:
+        <<: *defaults
+        frag: generative_gerstnerWave.frag
+
+    # Examples covering previously untested LYGIA functions
+    color_daltonize:
+        <<: *defaults
+        frag: color_daltonize.frag
+        textures: [assets/danny.png]
+
+    lighting_sphereMap:
+        <<: *defaults
+        frag: lighting_sphereMap.frag
+        geom: assets/sphere.ply
+        textures: [assets/sem-metal-0003.jpg]
+
+    color_daltonize_all:
+        <<: *defaults
+        frag: color_daltonize_all.frag
+
+    color_space_extra:
+        <<: *defaults
+        frag: color_space_extra.frag
+
+    color_tonemap_curves:
+        <<: *defaults
+        frag: color_tonemap_curves.frag
+
+    color_dither_methods:
+        <<: *defaults
+        frag: color_dither_methods.frag
+        textures: [assets/noise_blue.png]
+
+    color_palette_charts:
+        <<: *defaults
+        frag: color_palette_charts.frag
+
+    animation_easing_inout:
+        <<: *defaults
+        frag: animation_easing_inout.frag
+
+    filter_kernels_fixed:
+        <<: *defaults
+        frag: filter_kernels_fixed.frag
+        textures: [assets/danny.png]
+
+    generative_gnoise3_srandom2:
+        <<: *defaults
+        frag: generative_gnoise3_srandom2.frag
+
+    sdf_solids3d:
+        <<: *defaults
+        frag: sdf_solids3d.frag
+
+    space_parallax_mirrorTile:
+        <<: *defaults
+        frag: space_parallax_mirrorTile.frag
+        textures: [assets/rocks.png]
+
+    lighting_brdf_terms:
+        <<: *defaults
+        frag: lighting_brdf_terms.frag
+
+    math_dist_unpack:
+        <<: *defaults
+        frag: math_dist_unpack.frag
+

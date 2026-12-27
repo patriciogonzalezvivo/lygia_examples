@@ -24,7 +24,7 @@ varying vec2        v_texcoord;
 
 #define RAYMARCH_MULTISAMPLE    4
 
-#define SCENE_CUBEMAP           u_cubeMap
+// #define SCENE_CUBEMAP           u_cubeMap
 // #include "lygia/lighting/atmosphere.glsl"
 // #define ENVMAP_FNC(N, R, M) atmosphere(normalize(N), normalize(u_light))
 #define RAYMARCH_BACKGROUND envMap(rayDirection, 0.0, 0.0).rgb

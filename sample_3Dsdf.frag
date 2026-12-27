@@ -43,9 +43,10 @@ float checkBoard(vec2 uv, vec2 _scale) {
 }
 
 Material raymarchMap( in vec3 pos ) {
-    float check = 0.5 + checkBoard(pos.xz, vec2(1.0, 1.0)) * 0.5;
-    Material res = materialNew(vec3(check), 0.0, 0.5, planeSDF(pos + 1.0));
-    res = opUnion(res, materialNew(vec3(1.0), 0.0, 1.0, sample3DSdf(u_tex0, pos)));
+    // The SDF volume spans [-0.25, 0.25]^3, so the floor sits right under it
+    float check = 0.5 + checkBoard(pos.xz, vec2(3.0)) * 0.5;
+    Material res = materialNew(vec3(check), 0.0, 0.5, planeSDF(pos + 0.25));
+    res = opUnion(res, materialNew(vec3(0.75), 0.0, 1.0, sample3DSdf(u_tex0, pos)));
     return res;
 }
 
@@ -55,7 +56,7 @@ void main() {
     vec2 st = gl_FragCoord.xy * pixel;
     vec2 uv = ratio(st, u_resolution);
 
-    vec3 cam = u_camera * 0.11;
+    vec3 cam = -u_camera * 0.05;
     color = raymarch(cam, vec3(0.0, 0.0, 0.0), uv).rgb;
     color = linear2gamma( color );
 
