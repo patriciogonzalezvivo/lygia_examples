@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LYGIA examples — gallery</title>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<main>
+  <div class="row" style="align-items:center">
+    <input id="q" type="search" placeholder="Search examples…" style="min-width:260px">
+    <span id="count" class="dim"></span>
+    <span style="flex:1"></span>
+    <span id="last" class="dim"></span>
+  </div>
+  <div id="chips" class="chips"></div>
+  <div id="grid" class="grid"></div>
+</main>
+<script type="module">
+import { loadManifest, loadRun } from './js/examples.js';
+import { h, header, badge, statusOf } from './js/ui.js';
+
+header('gallery');
+const man = await loadManifest();
+const run = loadRun();
+const results = run ? run.results : {};
+let cat = new URLSearchParams(location.search).get('c') || '';
+
+const chips = document.getElementById('chips');
+const grid = document.getElementById('grid');
+const q = document.getElementById('q');
+
+function draw() {
+    const needle = q.value.trim().toLowerCase();
+    const list = man.examples.filter((e) => (!cat || e.category === cat) && (!needle || e.name.toLowerCase().includes(needle)));
+    document.getElementById('count').textContent = list.length + ' / ' + man.examples.length + ' examples';
+    grid.replaceChildren(...list.map((e) => h('a', { class: 'card', href: 'viewer.html?e=' + encodeURIComponent(e.name) },
+        badge(statusOf(results[e.name])),
+        h('img', { src: e.thumbnail || '', loading: 'lazy', alt: e.name }),
+        h('div', { class: 'meta' }, h('div', { class: 'name' }, e.name), h('div', { class: 'cat' }, e.category)))));
+    chips.replaceChildren(...['', ...man.categories].map((c) => h('span', { class: 'chip' + (c === cat ? ' on' : ''), onclick: () => { cat = c; draw(); } }, c || 'all')));
+}
+q.addEventListener('input', draw);
+draw();
+if (run) document.getElementById('last').textContent = `last test: ${run.backend}, ${new Date(run.date).toLocaleString()}`;
+</script>
+</body>
+</html>

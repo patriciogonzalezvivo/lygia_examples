@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LYGIA examples — test all</title>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<main>
+  <div class="panel row" style="align-items:center; margin-bottom:16px">
+    <label class="dim">Backend <select id="backend"></select></label>
+    <label class="dim">Filter <input id="filter" placeholder="name or category" size="18"></label>
+    <label class="dim">Render size <select id="size"><option>128</option><option selected>256</option><option>512</option></select></label>
+    <label class="dim">Frames <input id="frames" type="number" value="20" min="2" max="300" style="width:64px"></label>
+    <label class="dim">LYGIA source <input id="base" value="https://lygia.xyz" size="24"></label>
+    <button id="go" class="primary">Run all</button>
+    <button id="stop" disabled>Stop</button>
+    <button id="export" disabled>Export JSON</button>
+  </div>
+  <div class="row" style="align-items:center; margin-bottom:8px">
+    <progress id="bar" value="0" max="1"></progress>
+    <span id="progress" class="dim"></span>
+    <span id="summary"></span>
+  </div>
+  <div id="env" class="dim mono" style="margin-bottom:16px"></div>
+
+  <h3>Failures grouped by message</h3>
+  <div id="groups" class="dim">Run the tests to see them.</div>
+
+  <h3 style="margin-top:24px">All results</h3>
+  <label class="dim"><input type="checkbox" id="onlyBad"> only failures / warnings</label>
+  <table>
+    <thead><tr><th>Reference</th><th>Render</th><th>Example</th><th>Status</th><th>Diff</th><th>Time</th><th>Diagnostics</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+<script type="module">
+import { loadManifest, fetchText, saveRun } from './js/examples.js';
+import { LygiaResolver } from './js/resolver.js';
+import { backends, getBackend } from './js/backends/index.js';
+import { h, header, badge, statusOf, normalizeMessage } from './js/ui.js';
+
+header('test');
+const man = await loadManifest();
+const $ = (id) => document.getElementById(id);
+for (const b of backends) $('backend').append(h('option', { value: b.id, disabled: !b.available() }, b.label));
+$('backend').value = 'webgl2';
+
+const results = {};
+let stopFlag = false;
+let envInfo = null;
+const rowEls = {};
+
+function imageData(src, size) {
+    return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+            const c = document.createElement('canvas'); c.width = c.height = size;
+            const x = c.getContext('2d', { willReadFrequently: true });
+            x.drawImage(img, 0, 0, size, size);
+            resolve(x.getImageData(0, 0, size, size).data);
+        };
+        img.onerror = () => resolve(null);
+        img.src = src;
+    });
+}
+
+// Mean absolute luminance-agnostic RGB difference, 0..100 (%). Only a hint: cameras, time and mouse differ.
+async function diffPercent(a, b, size) {
+    const [da, db] = await Promise.all([imageData(a, size), imageData(b, size)]);
+    if (!da || !db) return null;
+    let sum = 0;
+    for (let i = 0; i < da.length; i += 4) sum += Math.abs(da[i] - db[i]) + Math.abs(da[i + 1] - db[i + 1]) + Math.abs(da[i + 2] - db[i + 2]);
+    return +(sum / (da.length / 4) / 3 / 255 * 100).toFixed(1);
+}
+
+function row(ex) {
+    if (!rowEls[ex.name]) rowEls[ex.name] = h('tr', {});
+    const r = results[ex.name];
+    const diag = r ? [...(r.diagnostics || []).slice(0, 3).map((d) => `${d.severity}${d.stage ? ' ' + d.stage : ''}: ${d.message}`), ...(r.problems || []).filter((p) => !/shader error/.test(p)).concat(r.skipped ? ['browser gave no WebGL2 context (GPU process busy/lost): not a shader failure'] : [])] : [];
+    rowEls[ex.name].replaceChildren(
+        h('td', {}, h('img', { src: ex.thumbnail || '' })),
+        h('td', {}, r && r.image ? h('img', { src: r.image }) : ''),
+        h('td', {}, h('a', { href: 'viewer.html?e=' + encodeURIComponent(ex.name) }, ex.name), h('div', { class: 'dim' }, ex.category)),
+        h('td', {}, r ? badge(statusOf(r)) : h('span', { class: 'dim' }, '…')),
+        h('td', {}, r && r.diff != null ? r.diff + '%' : ''),
+        h('td', { class: 'dim' }, r && r.timings ? (r.timings.total + ' ms') : ''),
+        h('td', { class: 'mono' }, diag.map((d) => h('div', { class: statusOf(r) === 'fail' ? 'bad' : 'warn' }, d))));
+    rowEls[ex.name].dataset.bad = r && statusOf(r) !== 'ok' ? '1' : '';
+    return rowEls[ex.name];
+}
+
+function drawRows(list) {
+    $('rows').replaceChildren(...list.map(row));
+    applyBadFilter();
+}
+function applyBadFilter() {
+    const only = $('onlyBad').checked;
+    for (const tr of $('rows').children) tr.hidden = only && !tr.dataset.bad;
+}
+$('onlyBad').addEventListener('change', applyBadFilter);
+
+function drawSummary(list) {
+    const done = list.filter((e) => results[e.name]);
+    const n = (s) => done.filter((e) => statusOf(results[e.name]) === s).length;
+    $('summary').replaceChildren(h('span', { class: 'ok' }, n('ok') + ' pass'), ' · ', h('span', { class: 'warn' }, n('warn') + ' warn'), ' · ', h('span', { class: 'bad' }, n('fail') + ' fail'), ' · ', h('span', { class: 'dim' }, n('skip') + ' skipped'));
+
+    const groups = new Map();
+    for (const e of done) {
+        const r = results[e.name];
+        if (statusOf(r) !== 'fail') continue;
+        const msgs = new Set((r.diagnostics || []).filter((d) => d.severity === 'error').map((d) => normalizeMessage(d.message)));
+        if (!msgs.size) (r.problems || ['failed']).forEach((p) => msgs.add(normalizeMessage(p)));
+        for (const m of msgs) { if (!groups.has(m)) groups.set(m, []); groups.get(m).push(e.name); }
+    }
+    const sorted = [...groups].sort((a, b) => b[1].length - a[1].length);
+    $('groups').replaceChildren(...(sorted.length ? sorted.map(([m, names]) =>
+        h('details', {}, h('summary', {}, h('span', { class: 'bad' }, names.length + '×'), ' ', h('span', { class: 'mono' }, m)),
+            h('div', { style: 'padding:6px 0 6px 16px' }, names.flatMap((nm) => [h('a', { href: 'viewer.html?e=' + encodeURIComponent(nm) }, nm), ' '])))) : [h('span', { class: 'ok' }, done.length ? 'No failures.' : '')]));
+}
+
+function selection() {
+    const f = $('filter').value.trim().toLowerCase();
+    const backend = getBackend($('backend').value);
+    return man.examples.filter((e) => backend.languages.includes(e.language) && (!f || e.name.toLowerCase().includes(f) || e.category.toLowerCase().includes(f)));
+}
+
+async function runAll() {
+    const backend = getBackend($('backend').value);
+    const list = selection();
+    const size = +$('size').value;
+    const resolver = new LygiaResolver({ base: $('base').value.trim() });
+    stopFlag = false;
+    for (const k of Object.keys(results)) delete results[k];
+    $('go').disabled = true; $('stop').disabled = false; $('export').disabled = true;
+    $('bar').max = list.length; $('bar').value = 0;
+    drawRows(list);
+    let i = 0;
+    for (const ex of list) {
+        if (stopFlag) break;
+        $('progress').textContent = `${i}/${list.length} · ${ex.name}`;
+        let r;
+        try {
+            const src = await fetchText(ex.frag);
+            const rs = await resolver.resolve(src);
+            const vert = ex.vert ? await fetchText(ex.vert) : null;
+            if (rs.errors.length) {
+                r = { ok: false, problems: rs.errors.map((e) => 'resolve: ' + e), stage: 'resolve', diagnostics: [], timings: { total: 0 } };
+            } else {
+                const job = { example: ex, frag: rs.source, vert };
+                const opts = { thumb: size, settleFrames: +$('frames').value };
+                r = await backend.run(job, opts);
+                if ((r.problems || []).some((p) => /not available/.test(p))) {
+                    await new Promise((res) => setTimeout(res, 1500));
+                    r = await backend.run(job, opts);
+                    if ((r.problems || []).some((p) => /not available/.test(p))) r.skipped = true;
+                }
+                r.includes = rs.includes.length;
+                if (r.image) r.diff = await diffPercent(ex.thumbnail, r.image, size);
+            }
+        } catch (e) { r = { ok: false, problems: [String(e)], stage: 'exception', diagnostics: [], timings: { total: 0 } }; }
+        if (!envInfo && r.env) { envInfo = r.env; $('env').textContent = `${r.env.version} · ${r.env.glsl} · ${r.env.renderer}`; }
+        results[ex.name] = r;
+        row(ex);
+        $('bar').value = ++i;
+        drawSummary(list);
+        applyBadFilter();
+    }
+    $('progress').textContent = stopFlag ? `stopped at ${i}/${list.length}` : `done (${list.length})`;
+    $('go').disabled = false; $('stop').disabled = true; $('export').disabled = false;
+    // keep the stored copy light: thumbnails stay on the page only
+    const slim = {};
+    for (const [k, v] of Object.entries(results)) { const { image, log, raw, ...rest } = v; slim[k] = rest; }
+    saveRun({ date: Date.now(), backend: backend.id, env: envInfo, resolver: resolver.stats, results: slim });
+}
+
+$('go').addEventListener('click', runAll);
+$('stop').addEventListener('click', () => { stopFlag = true; });
+$('export').addEventListener('click', () => {
+    const slim = {};
+    for (const [k, v] of Object.entries(results)) { const { image, raw, ...rest } = v; slim[k] = rest; }
+    const blob = new Blob([JSON.stringify({ date: new Date().toISOString(), backend: $('backend').value, env: envInfo, lygia_revision: man.lygia_revision, results: slim }, null, 1)], { type: 'application/json' });
+    const a = h('a', { href: URL.createObjectURL(blob), download: 'lygia-examples-results.json' });
+    a.click();
+});
+const qs = new URLSearchParams(location.search);
+if (qs.get('filter')) $('filter').value = qs.get('filter');
+if (qs.get('size')) $('size').value = qs.get('size');
+if (qs.get('frames')) $('frames').value = qs.get('frames');
+drawRows(selection());
+if (qs.has('auto')) runAll();
+</script>
+</body>
+</html>

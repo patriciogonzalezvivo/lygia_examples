@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LYGIA examples — viewer</title>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<main>
+  <div class="row" style="align-items:center; margin-bottom:12px">
+    <a href="index.html">← Gallery</a>
+    <h2 id="title" style="margin:0"></h2>
+    <span id="status"></span>
+    <span style="flex:1"></span>
+    <label class="dim">Backend <select id="backend"></select></label>
+    <label class="dim">LYGIA source <input id="base" size="26"></label>
+    <button id="rerun">Re-run</button>
+  </div>
+  <div class="row">
+    <div>
+      <div class="stage" id="stage"></div>
+      <div class="dim" style="margin-top:6px">Interactive. Mouse drag/scroll goes to glslViewer.</div>
+    </div>
+    <div>
+      <div class="dim" style="margin-bottom:4px">Reference (native glslViewer)</div>
+      <img id="ref" width="256" height="256" style="border:1px solid var(--line); border-radius:8px; background:#000">
+    </div>
+    <div class="panel" style="flex:1; min-width:300px">
+      <div id="info" class="kv"></div>
+      <h4 style="margin:14px 0 6px">Diagnostics</h4>
+      <div id="diag" class="mono dim">running…</div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <div class="tabs" id="tabs"></div>
+    <pre class="src" id="src"></pre>
+    <div id="console">
+      <pre class="src console" id="log"></pre>
+      <input id="cmd" class="mono" placeholder="glslViewer command, e.g. camera_position,1,2,3 — Enter to send" style="width:100%; margin-top:6px" autocomplete="off" spellcheck="false">
+    </div>
+  </div>
+</main>
+<script type="module">
+import { loadManifest, fetchText } from './js/examples.js';
+import { LygiaResolver } from './js/resolver.js';
+import { backends, getBackend } from './js/backends/index.js';
+import { h, header, badge, statusOf } from './js/ui.js';
+import { highlight } from './js/glsl-highlight.js';
+
+header('gallery');
+const params = new URLSearchParams(location.search);
+const man = await loadManifest();
+const ex = man.examples.find((e) => e.name === params.get('e'));
+if (!ex) { document.querySelector('main').textContent = 'Unknown example: ' + params.get('e'); throw new Error('unknown example'); }
+
+document.title = ex.name + ' — LYGIA examples';
+document.getElementById('title').textContent = ex.name;
+document.getElementById('ref').src = ex.thumbnail || '';
+
+const sel = document.getElementById('backend');
+for (const b of backends) sel.append(h('option', { value: b.id, disabled: !b.available() || !b.languages.includes(ex.language) }, b.label));
+sel.value = params.get('b') || 'webgl2';
+const baseInput = document.getElementById('base');
+baseInput.value = params.get('base') || 'https://lygia.xyz';
+
+const kv = [['Category', ex.category], ['Language', ex.language], ['Size', ex.size.width + '×' + ex.size.height],
+    ['Models', ex.models.join(', ') || '—'], ['Textures', ex.textures.map((t) => t.file + (t.uniform ? ' → ' + t.uniform : '')).join(', ') || '—'],
+    ['Cubemap', ex.cubemap || '—'], ['Commands', ex.commands.join(' · ') || '—']];
+document.getElementById('info').replaceChildren(...kv.flatMap(([k, v]) => [h('div', {}, k), h('div', { class: 'mono' }, v)]));
+
+const original = await fetchText(ex.frag);
+const vertText = ex.vert ? await fetchText(ex.vert) : '';
+const tabs = { 'Fragment': () => original };
+if (ex.vert) tabs['Vertex'] = () => vertText;
+let tab = 'Fragment';
+function drawTabs() {
+    document.getElementById('tabs').replaceChildren(...Object.keys(tabs).map((t) => h('button', { class: t === tab ? 'on' : '', onclick: () => { tab = t; drawTabs(); } }, t)));
+    document.getElementById('src').innerHTML = highlight(tabs[tab]());
+}
+
+// glslViewer console: everything the engine prints, plus a prompt to send it commands
+const logEl = document.getElementById('log');
+function onLog(stream, text) {
+    logEl.append(h('div', { class: 'log-' + stream }, (stream === 'in' ? '> ' : '') + text));
+    logEl.scrollTop = logEl.scrollHeight;
+}
+
+let current = null;
+async function run() {
+    const backend = getBackend(sel.value);
+    if (current) current.dispose();
+    const stage = document.getElementById('stage');
+    stage.replaceChildren();
+    const diag = document.getElementById('diag');
+    diag.textContent = 'resolving includes…';
+    const resolver = new LygiaResolver({ base: baseInput.value.trim() });
+    const rs = await resolver.resolve(original);
+    diag.textContent = `${rs.includes.length} includes resolved (${rs.source.length} bytes), compiling…`;
+    try {
+        logEl.replaceChildren();
+        current = await backend.mount(stage, { example: ex, frag: rs.source, vert: vertText || null }, { onLog });
+    } catch (e) { diag.textContent = String(e); return; }
+    const r = current.result;
+    const lines = [...rs.errors.map((e) => 'resolve: ' + e), ...(r.diagnostics || []).map((d) => `${d.severity} ${d.where || ''}: ${d.message}`), ...(r.problems || [])];
+    diag.replaceChildren(...(lines.length ? lines.map((l) => h('div', { class: r.ok ? 'warn' : 'bad' }, l)) : [h('div', { class: 'ok' }, 'compiled without errors')]));
+    const st = document.getElementById('status');
+    st.replaceChildren(badge(statusOf(r)) || '');
+}
+document.getElementById('cmd').addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || !current || !e.target.value.trim()) return;
+    current.send(e.target.value.trim());
+    e.target.value = '';
+});
+document.getElementById('rerun').addEventListener('click', run);
+sel.addEventListener('change', run);
+drawTabs();
+run();
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>glslViewer · WebGL2 runner</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #111; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; outline: none; }
+</style>
+</head>
+<body>
+<!-- Sandboxed host for the glslViewer WASM module. It receives already-resolved shader sources from its
+     parent through postMessage (see js/backends/webgl2.js), runs them and posts back diagnostics. -->
+<canvas id="canvas" tabindex="0" oncontextmenu="event.preventDefault()"></canvas>
+<script src="webgl2.js"></script>
+<script src="../wasm/glslViewer.js" async></script>
+</body>
+</html>
