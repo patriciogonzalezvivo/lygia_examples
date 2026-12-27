@@ -105,6 +105,8 @@ def run_example(name, cfg, args, outdir):
     cfg.pop('size', None)
     cmd = (None if args.source == 'config' else makefile_cmd(name, args)) or shlex.split(GlslViewer(name, cfg).getCommand().replace('glslViewer', args.bin, 1))
     cmd = cmd + ['--mcp']
+    if args.time is not None:
+        cmd += ['--time', '%g' % args.time]
     if args.gpu:
         cmd += ['--gpu', args.gpu]
     res = {'name': name, 'ok': True, 'problems': [], 'cmd': ' '.join(cmd)}
@@ -163,6 +165,8 @@ def main():
     ap.add_argument('--bench-ms', type=int, default=400)
     ap.add_argument('--timeout', type=int, default=60)
     ap.add_argument('--gpu', default='')
+    ap.add_argument('--time', type=float, default=None,
+                    help='freeze u_time to this many seconds (deterministic frames; use the same value as SCREENSHOT_TIME in the Makefile with --golden)')
     ap.add_argument('--golden', action='store_true')
     ap.add_argument("--config", default="config.yaml")
     ap.add_argument('--source', choices=['makefile', 'config'], default='makefile',
