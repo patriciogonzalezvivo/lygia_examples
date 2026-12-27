@@ -8,7 +8,8 @@ Reads the Makefile run targets (the source of truth for how every example is lau
 glslViewer's WASM build (docs/wasm/glslViewer.{js,wasm}) is copied by hand from the glslViewer repo
 (it must export setShaders, so use the build_wasm output, not glslViewer/docs):
     cp <glslViewer>/build_wasm/glslViewer.{js,wasm} docs/wasm/
-The GitHub Action in .github/workflows/build-site.yml re-runs this script on every push.
+The GitHub Action in .github/workflows/build-site.yml runs this script on every push to main and deploys docs/ to Pages.
+The generated files are git-ignored, so the Action never commits anything.
 
 Usage: python3 scripts/build_site.py [--check]
 """

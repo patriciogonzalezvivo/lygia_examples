@@ -1,31 +1,35 @@
 name: Build site
 
-# Keeps docs/ (GitHub Pages) in sync with the shaders, Makefile and images of the repo.
+# Builds the GitHub Pages site (docs/) from the shaders, Makefile and images of the repo and deploys it.
+# The generated files (docs/data, shaders, assets, images) are never committed, so this workflow never pushes
+# to main and can't cause merge conflicts. Settings → Pages → Source must be "GitHub Actions".
 on:
   push:
     branches: [main]
-    paths-ignore: ['docs/**']
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Regenerate docs/
+      - name: Generate docs/
         run: python3 scripts/build_site.py
-      - name: Commit changes
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs
-          # the manifest always changes (timestamp): only commit when something else did
-          if git diff --cached --quiet -- . ':!docs/data/examples.json' && \
-             git diff --cached --ignore-matching-lines='"generated"\|"revision"\|"lygia_revision"' --quiet -- docs/data/examples.json; then
-            echo "docs/ is up to date"; exit 0
-          fi
-          git commit -m "Update docs/ from the examples"
-          git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deployment
+        uses: actions/deploy-pages@v4
