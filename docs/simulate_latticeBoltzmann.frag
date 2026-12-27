@@ -27,7 +27,9 @@ void main (void) {
     else
         d = latticeBoltzmann(u_doubleBuffer0, st, pixel, f);
 
-    if (u_time < 0.2)
+    // initialize on the first frames, or whenever the buffer is still empty
+    vec4 prev = texture2D(u_doubleBuffer0, st);
+    if (u_time < 0.2 || dot(prev, prev) == 0.0)
         d = vec4(0.0, 0.0, 0.0, smoothstep(0.25, 0.2, length(st - 0.5)) + 0.01);
     gl_FragColor = d;
 

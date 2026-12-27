@@ -23,7 +23,9 @@ void main (void) {
     float pulse = step(fract(u_time * 1.5), 0.05);
     s.x += pulse * smoothstep(0.03, 0.0, length(st - c)) * 0.4;
 
-    if (u_time < 0.2) s = vec3(0.5, 0.5, 0.0);
+    // initialize on the first frames, or whenever the buffer is still empty (alpha is always 1.0 once written)
+    if (u_time < 0.2 || texture2D(u_doubleBuffer0, st).a < 0.5)
+        s = vec3(0.5 + 0.4 * smoothstep(0.1, 0.0, length(st - 0.5)), 0.5, 0.0);
     gl_FragColor = vec4(s, 1.0);
 
 #else
