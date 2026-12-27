@@ -157,6 +157,8 @@
             }
             const fragPtr = heapString('example.frag', fragSrc);
             const vertPtr = heapString('example.vert', vert);
+            // test runs freeze u_time (same value as SCREENSHOT_TIME in the Makefile) so frames match the reference images
+            if (req.capture) command('time,3');
             call('setShaders', null, ['number', 'number'], [fragPtr, vertPtr]);
             await frames(req.settleFrames);
             res.timings.compile = Math.round(performance.now() - tc);
