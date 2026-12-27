@@ -335,7 +335,6 @@ examples:
         textures: [assets/studio.png]
         exe:
             - "camera_position,-1.43923,0.891203,1.98093"
-            - "define,SCENE_CUBEMAP,u_tex0"
 
     sample_3Dsdf:
         <<: *defaults

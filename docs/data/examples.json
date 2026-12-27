@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-27T18:48:15Z",
- "revision": "fbbeb84",
+ "generated": "2026-12-27T19:34:22Z",
+ "revision": "b221e8b",
  "lygia_revision": "25b4c602",
  "categories": [
   "animation",
@@ -2085,7 +2085,7 @@
     "height": 512
    },
    "thumbnail": "images/lighting_pbr_dynamic.jpg",
-   "description": "color.rgb += length(v_light - v_position.xyz);"
+   "description": "these passes use the default vertex shader, which has no v_light"
   },
   {
    "name": "lighting_pbr_lights",
@@ -3260,7 +3260,6 @@
    "commands": [
     "camera_position,1.43923,-0.891203,-1.98093",
     "camera_look_at,0,0,0",
-    "define,SCENE_CUBEMAP,u_tex0",
     "dynamic_shadows,on"
    ],
    "size": {

@@ -218,7 +218,7 @@ sample_filter_smooth:
 	glslViewer sample_filter_smooth.frag assets/noise_blue.png --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 sample_equirect:
-	glslViewer sample_equirect.frag assets/dragon.obj assets/studio.png  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0  -e define,SCENE_CUBEMAP,u_tex0 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
+	glslViewer sample_equirect.frag assets/dragon.obj assets/studio.png  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0  --msaa --width 512 --height 512 -e dynamic_shadows,on -l
 
 sample_3Dsdf:
 	glslViewer sample_3Dsdf.frag assets/suzanne.png  -e camera_position,-29.5393,26.2406,-42.1865 --msaa --width 512 --height 512 -e dynamic_shadows,on -l
@@ -576,7 +576,7 @@ screenshots:
 	prime-run glslViewer sample_filter_bicubic.frag assets/noise_blue.png --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/sample_filter_bicubic.jpg
 	prime-run glslViewer sample_filter_nearest.frag assets/noise_blue.png --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/sample_filter_nearest.jpg
 	prime-run glslViewer sample_filter_smooth.frag assets/noise_blue.png --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/sample_filter_smooth.jpg
-	prime-run glslViewer sample_equirect.frag assets/dragon.obj assets/studio.png  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0  -e define,SCENE_CUBEMAP,u_tex0 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/sample_equirect.jpg
+	prime-run glslViewer sample_equirect.frag assets/dragon.obj assets/studio.png  -e camera_position,1.43923,-0.891203,-1.98093 -e camera_look_at,0,0,0  --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/sample_equirect.jpg
 	prime-run glslViewer sample_3Dsdf.frag assets/suzanne.png  -e camera_position,-29.5393,26.2406,-42.1865 --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/sample_3Dsdf.jpg
 	prime-run glslViewer sample_triplanar.frag assets/suzanne.obj assets/rock_moss.jpg --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/sample_triplanar.jpg
 	prime-run glslViewer morphological_erosion.frag assets/flower.png --headless --noncurses --msaa --width 512 --height 512 -e dynamic_shadows,on -E screenshot,images/morphological_erosion.jpg

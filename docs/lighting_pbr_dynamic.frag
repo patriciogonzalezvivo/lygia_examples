@@ -39,8 +39,13 @@ varying vec4        v_lightCoord;
 
 #define LOOK_AT_RIGHT_HANDED
 #define LIGHT_ELEVATION     (sin(u_time * 0.1) * 0.5 + 0.5)
+#if defined(BACKGROUND) || defined(FLOOR)
+// these passes use the default vertex shader, which has no v_light
+#define LIGHT_DIRECTION     vec3(cos(u_time * 0.05), LIGHT_ELEVATION, 1.0)
+#else
 #define LIGHT_DIRECTION     v_light
-#define LIGHT_COLOR         saturate(enviroment(-v_light))
+#endif
+#define LIGHT_COLOR         saturate(enviroment(-LIGHT_DIRECTION))
 #define LIGHT_FALLOFF       u_lightFalloff
 #define LIGHT_INTENSITY     u_lightIntensity
 #define LIGHT_COORD         v_lightCoord
@@ -65,18 +70,13 @@ varying vec4        v_lightCoord;
 #define ENVMAP_FNC(N, R, M) enviroment(N) 
 vec3 enviroment(vec3 normal) {
     vec3 color = vec3(0.0);
-#ifdef BACKGROUND
-    vec3 L = vec3(cos(u_time * 0.05), LIGHT_ELEVATION, 1.0);
-#else
-    vec3 L = v_light;
-#endif
+    vec3 L = LIGHT_DIRECTION;
     color = atmosphere(normalize(normal), normalize(L));
     return color;
 }
 #include "lygia/color/space/linear2gamma.glsl"
 #include "lygia/lighting/pbr.glsl"
 #include "lygia/lighting/material/new.glsl"
-#include "lygia/lighting/raymarch/camera.glsl"
 #include "lygia/sample/zero.glsl"
 #include "lygia/space/lookAt.glsl"
 

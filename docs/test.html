@@ -144,7 +144,8 @@ async function runAll() {
         try {
             const src = await fetchText(ex.frag);
             const rs = await resolver.resolve(src);
-            const vert = ex.vert ? await fetchText(ex.vert) : null;
+            const vertSrc = ex.vert ? await fetchText(ex.vert) : null;
+            const vert = vertSrc ? (await resolver.resolve(vertSrc)).source : null;
             if (rs.errors.length) {
                 r = { ok: false, problems: rs.errors.map((e) => 'resolve: ' + e), stage: 'resolve', diagnostics: [], timings: { total: 0 } };
             } else {
@@ -186,6 +187,7 @@ $('export').addEventListener('click', () => {
 });
 const qs = new URLSearchParams(location.search);
 if (qs.get('filter')) $('filter').value = qs.get('filter');
+if (qs.get('base')) $('base').value = qs.get('base');
 if (qs.get('size')) $('size').value = qs.get('size');
 if (qs.get('frames')) $('frames').value = qs.get('frames');
 drawRows(selection());

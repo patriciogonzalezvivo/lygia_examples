@@ -94,6 +94,21 @@
         return Module.FS.mmap(stream, buf.length, 0, 1, 2).ptr;
     }
 
+    // glslViewer's WASM build compiles sources as GLSL ES 1.00, where derivatives (dFdx, dFdy, fwidth) don't exist in
+    // a WebGL2 context. Single-pass shaders that need them are converted to GLSL ES 3.00 so they can run.
+    // Scenes with models stay on 1.00: glslViewer's internal passes use its own 1.00 vertex shaders.
+    const USES_DERIVATIVES = /\b(dFdx|dFdy|fwidth)\b/;
+    const MULTI_PASS = /\b(DOUBLE_BUFFER|BUFFER|PYRAMID|FLOOD|SCENE_BUFFER)_\d/;
+    function toEssl300(frag, vert) {
+        const common = (s) => s.replace(/^[ \t]*#extension\s+GL_OES_standard_derivatives.*$/gm, '')
+            .replace(/\btexture2D\b/g, 'texture').replace(/\btextureCube\b/g, 'texture').replace(/\btexture2DLod\b/g, 'textureLod');
+        return {
+            frag: '#version 300 es\nprecision highp float;\nprecision highp int;\nout vec4 fragColor;\n' +
+                common(frag).replace(/\bvarying\b/g, 'in').replace(/\bgl_FragColor\b/g, 'fragColor'),
+            vert: '#version 300 es\n' + common(vert).replace(/\battribute\b/g, 'in').replace(/\bvarying\b/g, 'out'),
+        };
+    }
+
     async function run(req) {
         const t0 = performance.now();
         const res = { ok: true, problems: [], stage: 'init', timings: {}, env };
@@ -134,7 +149,13 @@
             // ccall('string') copies arguments onto the small wasm stack, which overflows (memory access out of
             // bounds) with big resolved shaders. Instead the sources go through MEMFS and are mapped into the
             // heap, and setShaders receives raw pointers.
-            const fragPtr = heapString('example.frag', req.frag);
+            let fragSrc = req.frag;
+            if (!req.hasModel && !req.vert && USES_DERIVATIVES.test(fragSrc) && !MULTI_PASS.test(fragSrc) && !/^\s*#version/m.test(fragSrc)) {
+                const up = toEssl300(fragSrc, vert);
+                fragSrc = up.frag; vert = up.vert;
+                res.upgraded = 'GLSL ES 3.00 (derivatives)';
+            }
+            const fragPtr = heapString('example.frag', fragSrc);
             const vertPtr = heapString('example.vert', vert);
             call('setShaders', null, ['number', 'number'], [fragPtr, vertPtr]);
             await frames(req.settleFrames);

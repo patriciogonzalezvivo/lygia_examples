@@ -96,10 +96,11 @@ async function run() {
     diag.textContent = 'resolving includes…';
     const resolver = new LygiaResolver({ base: baseInput.value.trim() });
     const rs = await resolver.resolve(original);
+    const vertResolved = vertText ? (await resolver.resolve(vertText)).source : null;
     diag.textContent = `${rs.includes.length} includes resolved (${rs.source.length} bytes), compiling…`;
     try {
         logEl.replaceChildren();
-        current = await backend.mount(stage, { example: ex, frag: rs.source, vert: vertText || null }, { onLog });
+        current = await backend.mount(stage, { example: ex, frag: rs.source, vert: vertResolved }, { onLog });
     } catch (e) { diag.textContent = String(e); return; }
     const r = current.result;
     const lines = [...rs.errors.map((e) => 'resolve: ' + e), ...(r.diagnostics || []).map((d) => `${d.severity} ${d.where || ''}: ${d.message}`), ...(r.problems || [])];

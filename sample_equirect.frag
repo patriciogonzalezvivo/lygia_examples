@@ -22,7 +22,7 @@ varying vec2        v_texcoord;
 
 #define LOOK_AT_RIGHT_HANDED
 // #define SAMPLEEQUIRET_ITERATIONS 24
-// #define SCENE_CUBEMAP u_tex0
+#define SCENE_CUBEMAP u_tex0
 #define SAMPLE_CUBE_FNC(CUBEMAP, NORM, LOD) sampleEquirect(CUBEMAP, NORM, LOD)
 
 #include "lygia/math/const.glsl"
