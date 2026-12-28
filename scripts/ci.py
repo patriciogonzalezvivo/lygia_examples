@@ -133,14 +133,23 @@ def run_example(name, cfg, args, outdir):
         if st['magenta'] > 0.02:
             res['ok'] = False
             res['problems'].append('%.0f%% magenta pixels (missing texture / error colour)' % (st['magenta'] * 100))
-        b = m.tool('benchmark', duration_ms=args.bench_ms, warmup_ms=200)
-        res['benchmark'] = b.get('structuredContent') or {'text': b['content'][0].get('text', '')}
+        try:
+            b = m.tool('benchmark', duration_ms=args.bench_ms, warmup_ms=200)
+            res['benchmark'] = b.get('structuredContent') or {'text': b['content'][0].get('text', '')}
+        except RuntimeError as ex:
+            if 'Unknown tool' not in str(ex):  # older glslViewer builds don't have the tool
+                raise
+            res['benchmark'] = {'skipped': 'benchmark tool not available in this glslViewer'}
         golden = os.path.join(ROOT, 'images', name + '.jpg')
         if args.golden and os.path.exists(golden):
             g = os.path.join(outdir, name + '.golden.png')
             Image.open(golden).convert('RGB').resize((args.size, args.size)).save(g)
-            d = m.tool('diff_frames', a=g, b=png, threshold=0.1)
-            res['diff'] = d.get('structuredContent') or {}
+            try:
+                d = m.tool('diff_frames', a=g, b=png, threshold=0.1)
+                res['diff'] = d.get('structuredContent') or {}
+            except RuntimeError as ex:
+                if 'Unknown tool' not in str(ex):
+                    raise
     except Exception as ex:
         res['ok'] = False
         res['problems'].append('%s: %s' % (type(ex).__name__, ex))

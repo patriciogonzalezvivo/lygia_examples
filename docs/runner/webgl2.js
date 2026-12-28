@@ -149,7 +149,9 @@
             // ccall('string') copies arguments onto the small wasm stack, which overflows (memory access out of
             // bounds) with big resolved shaders. Instead the sources go through MEMFS and are mapped into the
             // heap, and setShaders receives raw pointers.
-            let fragSrc = req.frag;
+            // desktop-only `#version 110..150` lines (kept in the examples for native GL 2.1 drivers like the Pi's) can't be
+            // used by WebGL, where glslViewer's WASM prefixes its own GLSL ES version
+            let fragSrc = req.frag.replace(/^[ \t]*#version[ \t]+1\d0[ \t]*(core|compatibility)?[ \t]*$/m, '');
             if (!req.hasModel && !req.vert && USES_DERIVATIVES.test(fragSrc) && !MULTI_PASS.test(fragSrc) && !/^\s*#version/m.test(fragSrc)) {
                 const up = toEssl300(fragSrc, vert);
                 fragSrc = up.frag; vert = up.vert;
